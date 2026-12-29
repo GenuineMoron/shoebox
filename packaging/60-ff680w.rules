@@ -1,0 +1,2 @@
+# Lets the person at the computer use an Epson FF-680W without being root.
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="04b8", ATTR{idProduct}=="016b", TAG+="uaccess", ATTR{power/control}="on"

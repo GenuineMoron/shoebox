@@ -1,0 +1,21 @@
+name: Something went wrong
+description: A scan that failed, a photo that looks wrong, or anything that surprised you
+labels: [bug]
+body:
+  - type: textarea
+    attributes:
+      label: What happened?
+      description: What you did, and what Shoebox said. Please don't attach family photos.
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Your scanner and distribution
+      placeholder: FF-680W on Fedora 43
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What the scanner said
+      description: Close Shoebox, run `~/.local/bin/shoebox` in a terminal, make it happen again and paste what appears.
+      render: text

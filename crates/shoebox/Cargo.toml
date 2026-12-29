@@ -1,0 +1,28 @@
+[package]
+name = "shoebox"
+description = "Scan, check and organise family prints with the Epson FF-680W"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+async-channel = "2"
+env_logger = { version = "0.11", default-features = false }
+ff680w = { path = "../ff680w" }
+gpui-kit = "1.2"
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "tiff", "webp"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+shoebox-core = { path = "../shoebox-core" }
+
+[features]
+# Drive the window from a script and take pictures of it. For development only.
+driver = ["gpui-kit/driver"]
+
+[dev-dependencies]
+ff680w = { path = "../ff680w", features = ["pretend"] }
+
+[lints]
+workspace = true

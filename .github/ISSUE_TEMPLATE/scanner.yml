@@ -1,0 +1,23 @@
+name: Another Epson scanner
+description: You tried Shoebox with a scanner that isn't an FF-680W
+labels: [scanner]
+body:
+  - type: input
+    attributes:
+      label: Which scanner?
+      placeholder: ES-500W
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Its USB numbers
+      description: From `lsusb -d 04b8:`
+      placeholder: 04b8:0157
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: What did it do?
+      description: What `cargo run -p ff680w --example ready` said, and how a scan went if you got that far.
+    validations:
+      required: true

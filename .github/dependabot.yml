@@ -1,0 +1,16 @@
+version: 2
+updates:
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      crates:
+        patterns: ["*"]
+    ignore:
+      # It has to match the one the image crate uses.
+      - dependency-name: moxcms
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
