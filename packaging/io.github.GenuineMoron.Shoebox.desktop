@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Shoebox
+Comment=Scan family photos, fronts and backs
+Exec=shoebox
+Icon=io.github.GenuineMoron.Shoebox
+Categories=Graphics;Scanning;Photography;
+Keywords=scan;scanner;epson;fastfoto;photos;prints;family;
+StartupWMClass=io.github.GenuineMoron.Shoebox

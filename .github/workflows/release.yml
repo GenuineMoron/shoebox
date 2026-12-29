@@ -1,0 +1,37 @@
+# Push a tag such as v0.2.0, with the release notes as the tag's message.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+env:
+  LIBRARIES: libfontconfig-dev libwayland-dev libxkbcommon-x11-dev
+
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref }}
+          fetch-tags: true
+      - run: sudo apt-get update && sudo apt-get install -y $LIBRARIES
+      - uses: dtolnay/rust-toolchain@stable
+      - run: cargo build --release --locked -p shoebox
+      - name: Pack
+        run: |
+          mkdir shoebox-x86_64
+          cp target/release/shoebox packaging/* LICENSE shoebox-x86_64
+          tar czf shoebox-x86_64.tar.gz shoebox-x86_64
+          sha256sum shoebox-x86_64.tar.gz > shoebox-x86_64.tar.gz.sha256
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git for-each-ref --format='%(contents:subject)' "$GITHUB_REF" > title
+          git for-each-ref --format='%(contents:body)' "$GITHUB_REF" > notes
+          gh release create "$GITHUB_REF_NAME" --title "$(cat title)" --notes-file notes shoebox-x86_64.tar.gz*
