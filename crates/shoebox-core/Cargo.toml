@@ -11,15 +11,15 @@ repository.workspace = true
 async-channel = "2"
 ff680w = { path = "../ff680w" }
 image = { version = "0.25", default-features = false, features = ["jpeg", "png", "tiff", "webp"] }
-jiff = "0.2"
-jpeg-encoder = "0.6"
+jiff = "1.1"
+jpeg-encoder = "0.7"
 kamadak-exif = "0.6"
-moxcms = "0.8"
+moxcms = "0.9"
 ort = { version = "2.0.0-rc.10", default-features = false, features = ["download-binaries", "std", "ndarray", "tls-rustls"] }
 rustix = { version = "1", features = ["fs"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
-sha2 = "0.10"
+sha2 = "0.11"
 tiff = "0.11"
 
 [dev-dependencies]
